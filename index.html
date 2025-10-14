@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cloudex — Solutions for your Cloud</title>
+  <meta name="description" content="Cloudex-style SaaS landing page — clean, modern, responsive." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (user preference saved previously) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#9aa6b2;
+      --accent:#6ee7b7;
+      --accent-2:#7dd3fc;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --max-width:1200px;
+      --ff: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #061018 0%, var(--bg) 100%);
+      color:#e6eef3;
+      font-family:var(--ff);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Page container */
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* NAV */
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-weight:700;
+      letter-spacing:0.2px;
+      font-size:18px;
+    }
+    .brand .logo{
+      width:44px; height:44px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid; place-items:center;
+      color:#042027; font-weight:800;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.02) inset;
+    }
+    .nav-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    .nav-links a:hover{ color:#fff; background: rgba(255,255,255,0.02) }
+
+    .cta{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#042027;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:36px;
+      align-items:center;
+      padding:56px 0 48px;
+    }
+    .hero .eyebrow{ color:var(--accent); font-weight:700; margin-bottom:14px; }
+    .hero h1{
+      margin:0 0 18px 0;
+      font-size:44px;
+      line-height:1.02;
+      letter-spacing:-0.5px;
+      font-weight:800;
+    }
+    .hero p.lead{ color:var(--muted); max-width:60ch; margin-bottom:22px; font-size:16px }
+    .hero .actions{ display:flex; gap:12px; margin-bottom:8px }
+    .btn{
+      padding:12px 16px; border-radius:12px; cursor:pointer; border:0; font-weight:700;
+      text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn-primary{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#042027; box-shadow:0 8px 30px rgba(34,197,94,0.08) }
+    .btn-outline{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted) }
+
+    /* right card */
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px; padding:18px; box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .hero-card .stat{
+      display:flex; gap:12px; align-items:center; margin-bottom:12px;
+    }
+    .stat .icon{
+      width:46px; height:46px; border-radius:10px; display:grid;place-items:center; background:rgba(255,255,255,0.02);
+      font-size:18px;
+    }
+    .stat h3{ margin:0; font-size:18px; }
+    .stat p{ margin:0; color:var(--muted); font-size:13px }
+
+    /* features */
+    .features{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+      margin:28px 0 44px;
+    }
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .feature i{ font-size:20px; width:44px; height:44px; border-radius:10px; display:grid;place-items:center; background:rgba(255,255,255,0.02); margin-bottom:8px; }
+
+    /* stats row */
+    .stats{
+      display:flex;
+      gap:18px;
+      margin:20px 0 42px;
+    }
+    .stat-item{
+      flex:1;
+      background:var(--glass);
+      padding:16px;
+      border-radius:12px;
+      text-align:center;
+    }
+    .stat-item .count{ font-weight:800; font-size:28px; margin-bottom:6px }
+
+    /* gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:12px;
+    }
+    .gallery img{ width:100%; height:150px; object-fit:cover; border-radius:10px; display:block }
+
+    /* team */
+    .team-grid{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    .team-card{ background:var(--card); padding:12px; border-radius:12px; text-align:center }
+    .avatar{ width:84px; height:84px; border-radius:12px; margin:0 auto 10px; object-fit:cover; display:block; }
+
+    /* contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      margin:34px 0 42px;
+      align-items:start;
+    }
+    form{ background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.02) }
+    .field{ display:flex; flex-direction:column; gap:6px; margin-bottom:12px }
+    input, textarea{
+      background:transparent; border:1px solid rgba(255,255,255,0.04); padding:10px 12px; border-radius:8px;
+      color: #e6eef3; outline: none;
+      font-size:14px;
+    }
+    textarea{ min-height:120px; resize:vertical; }
+
+    /* footer */
+    footer{ color:var(--muted); font-size:14px; margin:36px 0 80px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+
+    /* responsive */
+    @media (max-width:1060px){
+      .hero, .contact{ grid-template-columns:1fr; }
+      .features{ grid-template-columns: repeat(2,1fr); }
+      .team-grid{ grid-template-columns: repeat(2,1fr) }
+      .gallery{ grid-template-columns: repeat(2,1fr) }
+    }
+    @media (max-width:640px){
+      .nav-links{ display:none }
+      .wrap{ padding:16px }
+      .hero h1{ font-size:32px }
+      .features{ grid-template-columns: 1fr }
+      .gallery img{ height:120px }
+      .team-grid{ grid-template-columns: 1fr }
+    }
+
+    /* small niceties */
+    .muted{ color:var(--muted) }
+    .pill{ background:rgba(255,255,255,0.02); padding:6px 10px; border-radius:999px; font-weight:700; color:var(--accent) }
+
+    /* subtle entrance */
+    .reveal{ opacity:0; transform:translateY(14px); transition: all 600ms cubic-bezier(.2,.9,.25,1) }
+    .reveal.visible{ opacity:1; transform:none }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <nav class="nav">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <div>Cloudex</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600">Cloud & Infra</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#discover">Discover</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#templates">Templates</a>
+        <a href="#updates">Updates</a>
+        <a class="cta" href="#contact"><i class="fa-solid fa-paper-plane"></i> Request Quote</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow pill reveal">Trusted by teams worldwide</div>
+        <h1 class="reveal">Let's Get to Work — Honest, Trustworthy Cloud Solutions</h1>
+        <p class="lead reveal">We provide tailored cloud infrastructure, migrations, and managed services so you can focus on building. Reliable — secure — affordable.</p>
+
+        <div class="actions reveal">
+          <a class="btn btn-primary" href="#contact"><i class="fa-solid fa-rocket"></i> Get a Quote</a>
+          <a class="btn btn-outline" href="#features"><i class="fa-solid fa-circle-info"></i> Learn more</a>
+        </div>
+
+        <div class="stats reveal" style="margin-top:18px">
+          <div class="stat-item">
+            <div class="count" data-target="560">0</div>
+            <div class="muted">Projects completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="count" data-target="180">0</div>
+            <div class="muted">Technicians</div>
+          </div>
+          <div class="stat-item">
+            <div class="count" data-target="95">0</div>
+            <div class="muted">SLA uptime (%)</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal" aria-hidden="false">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700">Why Cloudex?</div>
+          <div class="muted" style="font-size:13px">Since 2016</div>
+        </div>
+
+        <div class="stat">
+          <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h3>Secure by default</h3>
+            <p>Enterprise-grade security with automated backups & monitoring</p>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <div>
+            <h3>Fast migrations</h3>
+            <p>Plan and execute safe move to cloud with near-zero downtime</p>
+          </div>
+        </div>
+
+        <div class="stat" style="margin-top:8px">
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-outline" href="#gallery"><i class="fa-solid fa-images"></i> View Gallery</a>
+            <a class="btn btn-primary" href="#contact"><i class="fa-solid fa-phone"></i> Contact Sales</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="reveal">
+      <div style="display:flex;justify-content:space-between;align-items:end;">
+        <div>
+          <h2 style="margin:0 0 8px 0">Core Features</h2>
+          <div class="muted">Everything you need to run reliable cloud systems.</div>
+        </div>
+        <div class="muted" style="font-size:13px">Trusted by dev & ops teams</div>
+      </div>
+
+      <div class="features" style="margin-top:18px">
+        <div class="card feature">
+          <i class="fa-solid fa-server"></i>
+          <h3>Managed Infrastructure</h3>
+          <p class="muted">Provision, manage and scale servers with intelligent autoscaling and monitoring.</p>
+        </div>
+
+        <div class="card feature">
+          <i class="fa-solid fa-network-wired"></i>
+          <h3>Networking & Security</h3>
+          <p class="muted">VPC, private networking, WAF, and continuous security posture management.</p>
+        </div>
+
+        <div class="card feature">
+          <i class="fa-solid fa-gears"></i>
+          <h3>Automation</h3>
+          <p class="muted">CI/CD pipelines, IaC templates, and automated runbooks to reduce toil.</p>
+        </div>
+
+        <div class="card feature">
+          <i class="fa-solid fa-database"></i>
+          <h3>Database Ops</h3>
+          <p class="muted">Managed clusters, backups, read replicas and performance tuning.</p>
+        </div>
+
+        <div class="card feature">
+          <i class="fa-solid fa-life-ring"></i>
+          <h3>24/7 Support</h3>
+          <p class="muted">SLA-backed support with dedicated engineers and playbooks for incidents.</p>
+        </div>
+
+        <div class="card feature">
+          <i class="fa-solid fa-chart-line"></i>
+          <h3>Observability</h3>
+          <p class="muted">Centralized logs, traces and metrics with custom alerts and dashboards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="reveal" style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;align-items:end">
+        <h2 style="margin:0">Gallery & Case Studies</h2>
+        <div class="muted">Selected screenshots and architecture diagrams</div>
+      </div>
+
+      <div class="gallery" style="margin-top:12px">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="screenshot 1">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="screenshot 2">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="screenshot 3">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="screenshot 4">
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="reveal" style="margin-top:34px">
+      <div style="display:flex;justify-content:space-between;align-items:end">
+        <h2 style="margin:0">Founders & Team</h2>
+        <div class="muted">Small, focused, elite team</div>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <img class="avatar" src="founder.jeffproject.avif" alt="founder">
+          <div style="font-weight:700">King David</div>
+          <div class="muted" style="font-size:13px">Founder</div>
+        </div>
+
+        <div class="team-card">
+          <img class="avatar" src="jeff-image.avif" alt="founder2">
+          <div style="font-weight:700">Joao Jeff</div>
+          <div class="muted" style="font-size:13px">C.E.O</div>
+        </div>
+
+        <div class="team-card">
+          <img class="avatar" src="cofounder-jeffproject.jpg" alt="founder3">
+          <div style="font-weight:700">Oluwaposi</div>
+          <div class="muted" style="font-size:13px">CO-Founder</div>
+        </div>
+
+        <div class="team-card">
+          <img class="avatar" src="manager-jeffproject.avif" alt="founder4">
+          <div style="font-weight:700">Richiekay</div>
+          <div class="muted" style="font-size:13px">Manager</div>
+        </div>
+
+        
+        <div class="team-card">
+          <img class="avatar" src="darafx.jpg" alt="founder3">
+          <div style="font-weight:700">Adebisi-Oluwadarasimi.</div>
+          <div class="muted" style="font-size:13px">Web-Developer</div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal" style="margin-top:34px">
+      <div style="display:flex;justify-content:space-between;align-items:end">
+        <h2 style="margin:0">Request a Quote</h2>
+        <div class="muted">Tell us about your project — we reply within 24 hours</div>
+      </div>
+
+      <div class="contact" style="margin-top:12px">
+        <form id="contactForm" onsubmit="return handleForm(event)">
+          <div class="field">
+            <label class="muted">Name</label>
+            <input id="name" required placeholder="Your name">
+          </div>
+
+          <div class="field">
+            <label class="muted">Email</label>
+            <input id="email" type="email" required placeholder="you@company.com">
+          </div>
+
+          <div class="field">
+            <label class="muted">Project details</label>
+            <textarea id="message" required placeholder="Brief description, stack, timeline..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send request</button>
+            <div id="formStatus" class="muted" style="font-size:13px"></div>
+          </div>
+        </form>
+
+        <aside style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.02)">
+          <h3 style="margin-top:0;margin-bottom:8px">Contact</h3>
+          <div class="muted" style="margin-bottom:8px">adebisioluwadarasimi468@gmail.com</div>
+          <div class="muted" style="margin-bottom:14px">+234 704 080 4868</div>
+          
+          <div style="display:flex;gap:8px">
+            <a class="btn btn-outline" href="https://wa.me/2347040804868"><i class="fa-brands fa-whatsapp"></i></a>
+            <a class="btn btn-outline" href="https://t.me/oluwadarasimi"><i class="fa-brands fa-tiktok"></i></a>
+            <a class="btn btn-outline" href="#"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <strong>Cloudex</strong> — Built with care by (Daidara..)</div>
+      <div class="muted">Privacy · Terms · Status</div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* Simple reveal-on-scroll */
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      for (const e of entries){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      }
+    }, {threshold: 0.12});
+    revealEls.forEach(el => io.observe(el));
+
+    /* Count up animation */
+    function animateCounts(){
+      const els = document.querySelectorAll('.count');
+      els.forEach(el => {
+        const target = +el.dataset.target;
+        const duration = 1400;
+        const start = 0;
+        const stepTime = Math.max(8, Math.floor(duration / target));
+        let current = start;
+        const ticker = setInterval(()=>{
+          current += Math.ceil(target / (duration / stepTime));
+          if(current >= target){
+            el.textContent = target;
+            clearInterval(ticker);
+          } else {
+            el.textContent = current;
+          }
+        }, stepTime);
+      });
+    }
+    // trigger counts when stats appear
+    const statBlock = document.querySelector('.stats');
+    if (statBlock) {
+      const statObserver = new IntersectionObserver((entries)=>{
+        for(const en of entries){
+          if(en.isIntersecting){
+            animateCounts();
+            statObserver.disconnect();
+          }
+        }
+      }, {threshold:0.35});
+      statObserver.observe(statBlock);
+    }
+
+    /* Contact form handling (front-end-only) */
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      // Basic front-end validation
+      if(!name || !email || !message){
+        status.textContent = "Please complete all fields.";
+        return false;
+      }
+
+      // Simulate submission (replace with real API)
+      status.textContent = "Sending...";
+      setTimeout(()=>{
+        status.textContent = "Thanks — we'll get back to you within 24 hours.";
+        document.getElementById('contactForm').reset();
+      }, 1000);
+
+      return false;
+    }
+
+    /* Smooth scroll for internal links */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        const href = a.getAttribute('href');
+        if(href === '#') return;
+        const target = document.querySelector(href);
+        if(target){
+          ev.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    /* small accessibility tweak: keyboard focus outlines */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') document.documentElement.style.scrollBehavior = 'smooth';
+    });
+  </script>
+</body>
+</html>
